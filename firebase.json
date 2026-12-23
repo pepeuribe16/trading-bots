@@ -18,10 +18,6 @@
           "destination": "/portfolio-btc/index.html"
         },
         {
-          "source": "/japan-fares",
-          "destination": "/japan-fares/index.html"
-        },
-        {
           "source": "/historico",
           "destination": "/historico/index.html"
         },

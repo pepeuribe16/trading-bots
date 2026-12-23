@@ -18,7 +18,7 @@ permissions:
   contents: write
 
 # Grupo propio: nunca dos ejecuciones del bot a la vez (evita operar doble). Si se usara el de
-# los demás workflows, una ejecución en espera del bot podría cancelar la de japan-fare-monitor.
+# los demás workflows, una ejecución en espera del bot podría cancelar la de site-nav-guard.
 concurrency:
   group: chandelier-bot
   cancel-in-progress: false
@@ -64,6 +64,6 @@ jobs:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
           npm install -g firebase-tools --silent
-          # Ver japan-fare-monitor.yml: limpia BOM y saltos de línea del secreto.
+          # Limpia BOM y saltos de línea del secreto.
           CLEAN_TOKEN=$(printf '%s' "$FIREBASE_TOKEN" | sed '1s/^\xef\xbb\xbf//' | tr -d '\r\n')
           firebase deploy --only hosting --token "$CLEAN_TOKEN" --non-interactive

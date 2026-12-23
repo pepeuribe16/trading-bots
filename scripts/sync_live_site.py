@@ -149,7 +149,6 @@ def build_historico_index():
     <a href="/" style="text-decoration:none;padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;background:rgba(255,255,255,0.07);color:#6B7A99;">📉 Caídas</a>
     <a href="/portfolio" style="text-decoration:none;padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;background:rgba(255,255,255,0.07);color:#6B7A99;">🤖 Auto BOT</a>
     <a href="/historico" style="text-decoration:none;padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;background:#FFB800;color:#000;">📅 Historial</a>
-    <a href="/japan-fares" style="text-decoration:none;padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;background:rgba(255,255,255,0.07);color:#6B7A99;">✈️ Japan Fares</a>
   </div>
 </div>
 <div style="max-width:720px;margin:0 auto;padding:96px 16px 32px;">

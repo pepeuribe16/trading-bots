@@ -1,7 +1,8 @@
 """
 site_nav
-Garantiza que cada página de market-dashboard-gga.web.app tenga los 4 botones
-de la barra superior: Caídas, Auto BOT, Historial y Japan Fares.
+Garantiza que cada página de market-dashboard-gga.web.app tenga los 3 botones
+de la barra superior: Caídas, Auto BOT, Historial.
+También quita el antiguo botón Japan Fares de las páginas que aún lo tengan.
 
 - Si la página no tiene barra, inserta la barra completa del sitio.
 - Si le faltan botones, los agrega copiando el estilo de un botón inactivo de
@@ -13,7 +14,6 @@ LINKS = [
     ("/", "📉 Caídas"),
     ("/portfolio", "🤖 Auto BOT"),
     ("/historico", "📅 Historial"),
-    ("/japan-fares", "✈️ Japan Fares"),
 ]
 
 _BTN = ("text-decoration:none;padding:7px 16px;border-radius:7px;font-family:'Syne',sans-serif;"
@@ -51,8 +51,12 @@ def _full_nav(section):
 """.encode()
 
 
+REMOVED = re.compile(rb'[ \t]*<a\s+href="/japan-fares/?"[^>]*>.*?</a>(?:\r?\n)?', re.S)
+
+
 def ensure_nav(html, path):
-    """Devuelve el HTML con los 4 botones presentes (sin duplicarlos)."""
+    """Devuelve el HTML con los 3 botones presentes (sin duplicarlos)."""
+    html = REMOVED.sub(b"", html)
     section = _section(path)
     found = {href: _anchor(html, href) for href, _ in LINKS}
     if not any(found.values()):
